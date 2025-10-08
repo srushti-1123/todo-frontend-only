@@ -1,38 +1,237 @@
-.App {
+/* Global Styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding-top: 50px;
+}
+
+/* App Container */
+.app {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 600px;
+  padding: 30px 40px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Heading */
+h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Input Section */
+.input-container {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  margin-bottom: 20px;
+}
+
+input[type="text"], input[type="date"], select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #66a6ff;
+  box-shadow: 0 0 5px rgba(102, 166, 255, 0.5);
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #66a6ff;
   color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background: #89f7fe;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Filter Buttons */
+.filter-container {
+  margin-bottom: 20px;
+}
+
+.filter-container button {
+  margin: 0 5px;
+  background: #fff;
+  color: #66a6ff;
+  border: 1px solid #66a6ff;
+}
+
+.filter-container button:hover {
+  background: #66a6ff;
+  color: #fff;
+}
+
+/* Todo List */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Priority Colors */
+li[data-priority="High"] {
+  background: #ff6b6b;
+}
+li[data-priority="Medium"] {
+  background: #66a6ff;
+}
+li[data-priority="Low"] {
+  background: #6bcB77;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #e0e0e0;
+  font-style: italic;
+}
+
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+/* Actions */
+.actions button {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Due Date */
+.due-date {
+  font-weight: 400;
+  font-size: 14px;
+  margin-left: 5px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .app {
+    width: 90%;
+    padding: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  input[type="text"], input[type="date"], select {
+    font-size: 14px;
   }
+
+  button {
+    font-size: 14px;
+  }
+}
+
+/* Todo List Cards */
+li {
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* Priority Colors with Softer Gradients */
+li[data-priority="High"] {
+  background: linear-gradient(135deg, #ff7e7e, #bfcf14); /* softer red */
+  color: #fff;
+}
+li[data-priority="Medium"] {
+  background: linear-gradient(135deg, #85c1ff, #4d8fff); /* softer blue */
+  color: #fff;
+}
+li[data-priority="Low"] {
+  background: linear-gradient(135deg, #7efeb7, #4ddf8c); /* softer green */
+  color: #333;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Task Text */
+li span {
+  flex: 1;
+  text-align: left;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+/* Due Date */
+.due-date {
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.9;
+  margin-left: 5px;
+}
+
+/* Buttons inside Cards */
+.actions button {
+  background: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: all 0.3s ease;
+}
+
+.actions button:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #333;
 }
